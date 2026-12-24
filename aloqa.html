@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aloqa | Qo‘qon shahar 4-son texnikumi</title>
+  <meta name="description" content="Qo‘qon shahar 4-son texnikumi manzili, telefoni va ish vaqti.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e64545'/%3E%3Cpath d='M19 26V6L8 20h16' fill='none' stroke='%23fff' stroke-width='3.500' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("rejim") === "dark" ? "dark" : "light"; } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html"><b>4</b><span>Qo‘qon shahar<br>4-son texnikumi</span></a>
+    <form class="find" action="yonalishlar.html" role="search">
+      <select name="kasb" aria-label="Kasb"><option value="">Hamma kasblar</option><option value="lokomotiv">Lokomotiv boshqaruvi</option><option value="vagon">Vagon ta’miri</option><option value="iz">Temir yo‘l izi</option><option value="signal">Signal va aloqa</option></select>
+      <input type="search" name="q" placeholder="Kasb qidirish" aria-label="Kasb qidirish">
+      <button aria-label="Qidirish"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500"/></svg></button>
+    </form>
+    <nav aria-label="Asosiy menyu">
+      <a href="yonalishlar.html">Yo‘nalishlar</a>
+      <a href="index.html#oqituvchilar">O‘qituvchilar</a>
+      <a href="haqimizda.html">Haqimizda</a>
+      <a href="aloqa.html" aria-current="page">Aloqa</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Qora rejim">
+      <i class="day" data-flower="sun 8 #ffffff #ffd02e"></i><i class="night" data-flower="moon 8 #000000 #ffffff"></i>
+    </button>
+  </div></header>
+
+  <main>
+    <section class="band"><div class="wrap"><h1>Aloqa</h1><p>Qo‘ng‘iroq qiling, yozing yoki to‘g‘ri kelavering.</p></div></section>
+    <dl class="wrap contact">
+      <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#26324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 57C20 42 14 34 14 25a18 18 0 0 1 36 0c0 9-6 17-18 32z" fill="#ee4e4e"/><circle cx="32" cy="25" r="7" fill="#fff"/></svg><dt>Manzil</dt><dd>Qo‘qon shahri, [ko‘cha va uy]</dd></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#26324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8l8 13-6 5c3 7 9 13 16 16l5-6 13 8c-1 9-8 13-15 12C24 53 11 40 8 23 7 16 11 9 20 8z" fill="#62b0f7"/></svg><dt>Telefon</dt><dd>[+998 XX XXX XX XX]</dd></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#26324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="23" fill="#ffd257"/><circle cx="32" cy="32" r="16" fill="#fff"/><path d="M32 21v11l8 5" fill="none"/></svg><dt>Ish vaqti</dt><dd>[kunlar va soatlar]</dd></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#26324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 58 9 48 54 31 42z" fill="#62b0f7"/><path d="M31 42 58 9 23 38l2 15z" fill="#fff"/></svg><dt>Telegram</dt><dd>[@kanal nomi]</dd></div>
+    </dl>
+  </main>
+
+  <footer class="foot"><div class="wrap">
+    <span>© <span data-year>2026</span> Qo‘qon shahar 4-son texnikumi</span>
+    <a href="aloqa.html">Manzil va telefon</a>
+  </div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
