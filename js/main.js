@@ -55,6 +55,14 @@ themeBtn.addEventListener("click", () => {
 
 /* Bosh sahifa: chapdagi karusel */
 root.classList.add("js");
+
+/* Telefondagi menyu */
+const menu = document.querySelector(".menu");
+const setMenu = on => { menu.closest(".top").classList.toggle("open", on); menu.setAttribute("aria-expanded", on); };
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.querySelector("#menyu").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { setMenu(false); menu.focus(); } });
+
 const slides = [...document.querySelectorAll(".slide")];
 if (slides.length) {
   let at = 0;
@@ -71,7 +79,8 @@ function pick(tab) {
     const on = t === tab;
     t.setAttribute("aria-selected", on);
     t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    const box = document.getElementById(t.getAttribute("aria-controls"));
+    box.hidden = !on; box.removeAttribute("data-later");
   });
 }
 tabs.forEach((t, i) => {
@@ -85,20 +94,19 @@ tabs.forEach((t, i) => {
 });
 if (tabs.length) pick(tabs[0]);
 
-/* Qidiruv natijasi: yonalishlar.html?q=...&kasb=... */
+/* Qidiruv natijasi: yonalishlar.html?q=... */
 const rows = [...document.querySelectorAll(".row")];
 if (rows.length) {
   const plain = s => s.toLowerCase().replace(/[‘’ʻʼ'`]/g, "");
   const ask = new URLSearchParams(location.search);
-  const q = ask.get("q") || "", kasb = ask.get("kasb") || "";
+  const q = ask.get("q") || "";
   const words = plain(q).split(/\s+/).filter(Boolean);
   rows.forEach(row => {
     const text = plain(row.textContent);
-    row.hidden = !!(kasb && row.id !== kasb) || !words.every(w => text.includes(w));
+    row.hidden = !words.every(w => text.includes(w));
   });
   document.querySelector(".none").hidden = rows.some(row => !row.hidden);
   document.querySelector(".find input").value = q;
-  document.querySelector(".find select").value = kasb;
 }
 
 document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
@@ -153,7 +161,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
     // Yo‘nalish biroz yurilgandan keyin o‘zgaradi, aks holda titrab turadi
     dir = Math.max(-24, Math.min(24, dir + dx));
     if (dir <= -24) boy.classList.remove("right"); else if (dir >= 24) boy.classList.add("right");
-    boy.classList.toggle("link", !!e.target.closest?.("a, button, select"));
+    boy.classList.toggle("link", !!e.target.closest?.("a, button, summary"));
     boy.classList.remove("idle");
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => boy.classList.add("idle"), 900);
